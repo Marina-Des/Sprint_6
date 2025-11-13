@@ -1,1 +1,0 @@
-{"uuid": "6efc6b2c-c8f0-46e3-b9a4-be6097966d31", "children": ["e3325b96-869a-4e8b-98b5-81f70d16a0f5"], "befores": [{"name": "firefox_create_close", "status": "passed", "start": 1762712861251, "stop": 1762712866625}], "afters": [{"name": "firefox_create_close::0", "status": "passed", "start": 1762712868152, "stop": 1762712871040}], "start": 1762712861251, "stop": 1762712871041}

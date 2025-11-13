@@ -60,25 +60,25 @@ class TestScooterOrder:
 
 
     @allure.title('Проверка нажатия на логотип Самоката')
-    @allure.description('Переходим на страницу заказа, нажимаем на логотип Самоката и проверяем, что перешли на главную страницу Самоката.')
+    @allure.description('Проверка, что при нажатии на логотип Самоката приложение переводит на главную страницу.')
     def test_click_samokat_logo_goto_main_page(self, firefox_create_close):
         driver=firefox_create_close
         driver.get(Urls.order_page)
         header = Header(driver)
         header.click_on_scooter_logo()
 
-        assert (driver.current_url == Urls.main_page)
+        assert (header.get_current_url(driver) == Urls.main_page)
 
 
-    @allure.title('Проверка нажатия на логотип Яндекса')
-    @allure.description('Переходим на страницу заказа, нажимаем на логотип Яндекса и проверяем, что перешли на страницу Дзена.')
+    @allure.title("Проверка нажатия на логотип Яндекса")
+    @allure.description("Проверка, что при нажатии на логотип Яндекса приложение переводит на страницу dzen'а")
     def test_click_yandex_logo_goto_dzen_page (self, firefox_create_close):
         driver=firefox_create_close
         driver.get(Urls.order_page)
         header = Header(driver)
         header.click_on_yandex_logo()
 
-        assert (Urls.dzen_page in driver.current_url)
+        assert (Urls.dzen_page in header.get_current_url(driver))
 
 
 

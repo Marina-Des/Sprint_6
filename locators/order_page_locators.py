@@ -6,13 +6,22 @@ class OrderPageLocators:
     
 # tenant's part
     inputs_tenant = (By.XPATH, '(//input[contains(@class, "Input_Input")])')
+    input_name = (By.XPATH, '//div[contains(@class, "Order_Form")]//input[contains(@placeholder, "Имя")]')
+    input_surname = (By.XPATH, '//div[contains(@class, "Order_Form")]//input[contains(@placeholder, "Фамилия")]')
+    input_address = (By.XPATH, '//div[contains(@class, "Order_Form")]//input[contains(@placeholder, "Адрес")]')
+    input_metro_station = (By.XPATH, '//div[contains(@class, "Order_Form")]//input[contains(@placeholder, "метро")]')
 
-    input_name = (By.XPATH, '(//div[contains(@class, "Order_Form")]//input[contains(@class, "Input_Input")])[1]')
-    input_surname = (By.XPATH, '(//div[contains(@class, "Order_Form")]//input[contains(@class, "Input_Input")])[2]')
-    input_address = (By.XPATH, '(//div[contains(@class, "Order_Form")]//input[contains(@class, "Input_Input")])[3]')
-    input_metro_station = (By.XPATH, '//div[contains(@class, "Order_Form")]//input[contains(@class, "select-search__input")]')
+    # Твой комментарий: Необходимо исправить здесь и далее: не стоит использовать в локаторах путь от рута, абсолютный путь или индексы элемента. Это делает локатор очень хрупким
+
+    # Исправила. НО! Тут у меня вопрос и комментарий: 
+    
+    # ВОПРОС: а что более хрупкое - структура формы заказа (а локаторы индексируются именно внутри нее) или поиск по плейсхолдерам, которые могут меняться за секунды? Как это обычно бывает?
+
     button_metro_station = (By.XPATH, '//div[contains(@class, "Order_Form")]//*[contains(@class, "select-search__select")]//button[1]')
-    input_phone_number = (By.XPATH, '(//div[contains(@class, "Order_Form")]//input[contains(@class, "Input_Input")])[4]')
+    
+    # КОММЕНТАРИЙ: в локаторе button_metro_station нельзя обойтись без индекса. При вводе названия станции в input появляется выпадающий список, в котором искомая станция на первом месте, и по ней надо кликнуть, чтобы значение было принято. Конструкцией //button[contains(text(), "station_name")] кнопка не ищется, li тоже. Других вариантов я придумать не могу. Если здесь индекс тоже не подходит, подскажи, пожалуйста, как это изменить. 
+
+    input_phone_number = (By.XPATH, '//div[contains(@class, "Order_Form")]//input[contains(@placeholder, "Телефон")]')
 
     button_next = (By.XPATH, '//div[contains(@class, "Order_NextButton")]/button')
 

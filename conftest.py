@@ -9,7 +9,3 @@ def firefox_create_close ():
     yield driver
     driver.quit()
 
-
-
-def goto_faq_section ():
-    pass
